@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/colors.dart';
 import 'package:nexus_driver_appclone/profile_text.dart';
 
@@ -7,6 +8,8 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final box = Hive.box("mybox");
+
     return Scaffold(
       body: Stack(
         children: [
@@ -124,17 +127,17 @@ class ProfileScreen extends StatelessWidget {
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.only(left: 90,top: 60),
+                        padding: const EdgeInsets.only(left: 90,top: 55),
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
                               ProfileText(
                                 txt1: "Full Name",
-                                txt2: "01",
+                                txt2: "${box.get("username")}",
                               ),
                               ProfileText(
                                 txt1: "Email",
-                                txt2: "SHAYAN@GMAIL.COM",
+                                txt2: "${box.get("userEmail")}",
                               ),
                               Padding(
                             padding: EdgeInsets.only(bottom: 10),

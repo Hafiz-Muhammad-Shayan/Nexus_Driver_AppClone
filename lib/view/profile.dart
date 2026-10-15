@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:nexus_driver_appclone/controllers/user_controller.dart';
 import 'package:nexus_driver_appclone/logIn_screen.dart';
 
-import 'colors.dart';
+import '../colors.dart';
 class Profile extends StatefulWidget {
   const Profile({super.key});
 
@@ -9,8 +11,10 @@ class Profile extends StatefulWidget {
   State<Profile> createState() => _ProfileState();
 }
 
-void AutModBotmsheet(BuildContext context){
-  List<String> tokensList = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"];
+
+void AutModBotmsheet(BuildContext context,Usercontroller usercontroller){
+  // Usercontroller usercontroller = Get.put(Usercontroller()) ;
+  // List<String> tokensList = ["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16"];
   showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -20,18 +24,22 @@ void AutModBotmsheet(BuildContext context){
           width: double.infinity,
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.only(topLeft: Radius.circular(10),topRight: Radius.circular(10)),
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(15),
+              topRight: Radius.circular(15),),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20,vertical: 20),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 20,
+              vertical: 20,
+            ),
             child: Column(
               children: [
 
                 Container(
                   height: 40,
                   decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-
+                    borderRadius: BorderRadius.circular(15),
                   ),
                   width: double.infinity,
                   child: TextFormField(
@@ -41,12 +49,12 @@ void AutModBotmsheet(BuildContext context){
                     minLines: null,
                     expands: true,
                     style: TextStyle(
-                      color: btn1_txtColor,
+                      color: Colors.blue,
                     ),
                     decoration: InputDecoration(
                       filled: true,
                       constraints: BoxConstraints(
-                          maxHeight: 200,
+                        maxHeight: 200,
                       ),
                       contentPadding: EdgeInsets.zero,
                       fillColor: Colors.grey,
@@ -56,54 +64,48 @@ void AutModBotmsheet(BuildContext context){
                         borderRadius: BorderRadius.circular(10),
                       ),
                       hintStyle: TextStyle(
-                        fontSize: 18,
-                        color: btn1_txtColor,
+                        fontSize: 16,
+                        color: Colors.black,
                         fontWeight: FontWeight.w600,
                       ),
                       prefixIcon: Padding(
                         padding: const EdgeInsets.only(left: 10),
                         child: Icon(
                           Icons.search,
-                          color: btn1_txtColor,
-                          size: 28,
+                          color: Colors.purple,
+                          size: 24,
                         ),
                       ),
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: 10,
+                  height: 15,
                 ),
                 Expanded(
-                  child: Container(
-                    height: 50,
-                    width: double.infinity,
-                    // color: Colors.red,
-                    child: ListView.builder(
-                      itemCount: tokensList.length,
-                        itemBuilder: (context, index) {
-                          return Padding(
-                            padding: const EdgeInsets.only(left: 10),
-                            child: InkWell(
-                              onTap: (){
-                                Navigator.push(
-                                  context, MaterialPageRoute(
-                                  builder: (context) => LoginScreen(),),
-                                );
+                  child: Obx(() {
+                    final drivers = usercontroller.user.value?.drivers;
 
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.only(bottom: 20),
-                                child: Row(
-                                  children: [
-                                    Text("${tokensList[index]}"),
+                    if (drivers == null || drivers.isEmpty) {
+                      return Center(child: const Text("No drivers found"));
+                    }
+                    return ListView.builder(
+                      itemCount: drivers.length,
+                      itemBuilder: (context, index) {
+                        final driver = drivers[index] ;
+                        return Card(
+                          elevation: 2,
+                          margin: const EdgeInsets.symmetric(
+                            vertical: 5 ,
+                          ),
+                          child: ListTile(
+                            title: Text(driver.username ?? "No Username"),
+                          ),
 
-                                  ],
-                                ),
-                              ),
-                            ),
-                          );
-                        },),
+                        ) ;
+                      },
+                    ) ;
+                  },
                   ),
                 ),
               ],
@@ -115,6 +117,16 @@ void AutModBotmsheet(BuildContext context){
 }
 
 class _ProfileState extends State<Profile> {
+  final Usercontroller usercontroller = Get.put(Usercontroller()) ;
+  final TextEditingController idcontroller = TextEditingController() ;
+
+  @override
+  void dispose() {
+    idcontroller.dispose() ;
+    super.dispose ;
+  }
+
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -174,6 +186,7 @@ class _ProfileState extends State<Profile> {
                         width: double.infinity,
                         child: TextFormField(
                           keyboardType: TextInputType.number,
+                          controller: idcontroller,
                           onTap: (){},
                           maxLines: null,
                           minLines: null,
@@ -197,7 +210,7 @@ class _ProfileState extends State<Profile> {
                               fontWeight: FontWeight.w600,
                             ),
                             prefixIcon: Padding(
-                              padding: const EdgeInsets.only(left: 50),
+                              padding: const EdgeInsets.only(left: 180),
                               child: Icon(
                                 Icons.shield_outlined,
                                 color: btn1_txtColor,
@@ -216,12 +229,37 @@ class _ProfileState extends State<Profile> {
                         width: double.infinity,
                         height: 68,
                         child: OutlinedButton(
-                          onPressed: () {
-                            // Authenticate
-                            AutModBotmsheet(
-                              context,
-                            );
+                          onPressed: usercontroller.isLoading.value
+                              ? null // Disable button while loading
+                              : () async {
+                            String textId = idcontroller.text.trim();
 
+                            // 1. Safe parsing check to avoid FormatException
+                            if (textId.isNotEmpty && int.tryParse(textId) != null) {
+                              int id = int.parse(textId);
+
+                              // 2. Await to wait for API response completely
+                              await usercontroller.getUser(id);
+
+                              // 3. Open BottomSheet only if data is successfully fetched
+                              if (usercontroller.user.value != null && usercontroller.user.value!.drivers != null) {
+                                AutModBotmsheet(context, usercontroller);
+                              } else {
+                                Get.snackbar(
+                                  "Notice",
+                                  "No drivers found for this ID",
+                                  backgroundColor: Colors.orange,
+                                  colorText: Colors.white,
+                                );
+                              }
+                            } else {
+                              Get.snackbar(
+                                "Error",
+                                "Please enter a valid numeric ID",
+                                backgroundColor: Colors.red,
+                                colorText: Colors.white,
+                              );
+                            }
                           },
                           style: OutlinedButton.styleFrom(
                             foregroundColor: const Color(0xFF63D66D),
@@ -235,7 +273,16 @@ class _ProfileState extends State<Profile> {
                               borderRadius: BorderRadius.circular(18),
                             ),
                           ),
-                          child: Row(
+                          child: usercontroller.isLoading.value
+                              ? const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2,
+                              color: Colors.white,
+                            ),
+                          )
+                              : const Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: const [
                               Icon(

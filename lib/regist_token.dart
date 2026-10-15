@@ -2,9 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/colors.dart';
 import 'package:nexus_driver_appclone/dashBoard.dart';
 import 'package:nexus_driver_appclone/mian_navigator.dart';
-
-class RegistToken extends StatelessWidget {
+import 'package:hive/hive.dart';
+class RegistToken extends StatefulWidget {
   const RegistToken({super.key});
+
+  @override
+  State<RegistToken> createState() => _RegistTokenState();
+}
+
+class _RegistTokenState extends State<RegistToken> {
+  final box = Hive.box("mybox");
+  TextEditingController emailCon = TextEditingController(text: "");
+  String get driverEmail => box.get("userEmail",defaultValue: "someone@gmail.com");
+
+  void updateEmail () async {
+    box.put("userEmail", "${emailCon.text}");
+    print(driverEmail);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +83,7 @@ class RegistToken extends StatelessWidget {
                   ),
 
                   child: TextField(
-
+                    controller: emailCon,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -144,7 +158,9 @@ class RegistToken extends StatelessWidget {
                             color: Color(0xFF39FF14),
                           ),
                         ),
-                        onTap: (){},
+                        onTap: (){
+
+                        },
                       ),
 
 
@@ -158,6 +174,8 @@ class RegistToken extends StatelessWidget {
 
                 InkWell(
                   onTap: (){
+
+                    updateEmail();
                     Navigator.push(context,
                         MaterialPageRoute(
                             builder: (context) => MianNavigator(),));

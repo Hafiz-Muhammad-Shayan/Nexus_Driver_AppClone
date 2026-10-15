@@ -1,7 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/profile.dart';
+import 'package:nexus_driver_appclone/view/profile.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
-void main (){
+void main ()   async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  //  Initialize Hive
+  await Hive.initFlutter();
+  //  Open a box
+  await Hive.openBox("myBox");
+
   runApp(MyApp());
 }
 

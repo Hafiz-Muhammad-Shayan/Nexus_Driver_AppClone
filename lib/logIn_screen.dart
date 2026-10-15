@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/colors.dart';
-import 'package:nexus_driver_appclone/profile.dart';
+import 'package:nexus_driver_appclone/view/profile.dart';
 import 'package:nexus_driver_appclone/regist_token.dart';
 
 class LoginScreen extends StatelessWidget {

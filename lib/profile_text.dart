@@ -13,7 +13,7 @@ class ProfileText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.only(bottom: 8),
+      padding: EdgeInsets.only(bottom: 10),
       child: Row(
         children: [
           Column(
