@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
 import 'package:nexus_driver_appclone/logIn_screen.dart';
 
 import '../colors.dart';
-class Profile extends StatefulWidget {
-  const Profile({super.key});
+class ProfileView extends StatefulWidget {
+  const ProfileView({super.key});
 
   @override
-  State<Profile> createState() => _ProfileState();
+  State<ProfileView> createState() => _ProfileViewState();
 }
 
 
@@ -99,6 +100,8 @@ void AutModBotmsheet(BuildContext context,Usercontroller usercontroller){
                             vertical: 5 ,
                           ),
                           child: ListTile(
+                            // onTap: () {Get.toNamed(AppRoutes.profileScreen) ;
+                            // },
                             title: Text(driver.username ?? "No Username"),
                           ),
 
@@ -116,8 +119,8 @@ void AutModBotmsheet(BuildContext context,Usercontroller usercontroller){
   );
 }
 
-class _ProfileState extends State<Profile> {
-  final Usercontroller usercontroller = Get.put(Usercontroller()) ;
+class _ProfileViewState extends State<ProfileView> {
+  final Usercontroller usercontroller = Get.find() ;
   final TextEditingController idcontroller = TextEditingController() ;
 
   @override

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/colors.dart';
-import 'package:nexus_driver_appclone/view/profile.dart';
+import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/regist_token.dart';
 
 class LoginScreen extends StatelessWidget {
@@ -238,7 +238,7 @@ class LoginScreen extends StatelessWidget {
                                 onPressed: () {
                                   Navigator.push(context,
                                       MaterialPageRoute(
-                                          builder: (context) => Profile(),
+                                          builder: (context) => ProfileView(),
                                       ));
                                   // Authenticate
                                   // AutModBotmsheet(

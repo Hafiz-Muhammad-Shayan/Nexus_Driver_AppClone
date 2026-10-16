@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/view/profile.dart';
+import 'package:get/get.dart';
+import 'package:nexus_driver_appclone/AppPages/app_pages.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
+import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 void main ()   async {
@@ -18,9 +21,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Profile(),
+    return  GetMaterialApp(
+      home: ProfileView(),
       debugShowCheckedModeBanner: false,
+      initialRoute: AppRoutes.profileScreen,
+      getPages: AppPages.routes,
     );
   }
 }
