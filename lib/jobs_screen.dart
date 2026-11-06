@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/colors.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:nexus_driver_appclone/jobs.dart';
 import 'package:nexus_driver_appclone/mian_navigator.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/colors.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
 
 class BookingScrn extends StatelessWidget {
   const BookingScrn({super.key});

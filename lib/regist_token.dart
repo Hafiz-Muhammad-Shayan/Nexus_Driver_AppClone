@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/colors.dart';
-import 'package:nexus_driver_appclone/dashBoard.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/view/dashBoard.dart';
 import 'package:nexus_driver_appclone/mian_navigator.dart';
 import 'package:hive/hive.dart';
 class RegistToken extends StatefulWidget {

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hive/hive.dart';
-import 'package:nexus_driver_appclone/colors.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/profile_text.dart';
 
 class ProfileScreen extends StatelessWidget {

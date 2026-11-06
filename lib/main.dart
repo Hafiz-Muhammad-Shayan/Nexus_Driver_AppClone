@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:nexus_driver_appclone/AppPages/app_pages.dart';
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
+import 'package:nexus_driver_appclone/Bindings/profile_Binding.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
@@ -22,7 +23,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return  GetMaterialApp(
-      home: ProfileView(),
+      // home: ProfileView(),
       debugShowCheckedModeBanner: false,
       initialRoute: AppRoutes.profileScreen,
       getPages: AppPages.routes,

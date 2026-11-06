@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/colors.dart';
+import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/controllers/login_controller.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/regist_token.dart';
 
@@ -8,6 +11,8 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final box = Hive.box("myBox");
+    final LoginController loginController = Get.find();
     return Scaffold(
       body: Stack(
         children: [
@@ -93,7 +98,7 @@ class LoginScreen extends StatelessWidget {
                         cursorColor: Color(0xFF39FF14),
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: '01',
+                          hintText: '${box.get("driverName")}',
                           hintStyle: TextStyle(
                             color: Color(0xFFBDBDBD),
                             fontSize: 18,
