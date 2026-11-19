@@ -2,17 +2,29 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/api_services/loginDriver.dart';
 import 'package:nexus_driver_appclone/controllers/login_controller.dart';
+import 'package:nexus_driver_appclone/controllers/user_controller.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/regist_token.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
   @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  TextEditingController passwordController = TextEditingController();
+  final box = Hive.box("myBox");
+  final Usercontroller loginController = Get.find();
+
+  @override
   Widget build(BuildContext context) {
-    final box = Hive.box("myBox");
-    final LoginController loginController = Get.find();
+
+
+
     return Scaffold(
       body: Stack(
         children: [
@@ -28,7 +40,7 @@ class LoginScreen extends StatelessWidget {
               color: Colors.black.withOpacity(0.20),
             ),
           ),
-          
+
           SizedBox(
             height: MediaQuery.of(context).size.height * 1,
             width: MediaQuery.of(context).size.width * 1,
@@ -146,7 +158,7 @@ class LoginScreen extends StatelessWidget {
                         ],
                       ),
                       child: TextField(
-                        // controller: passwordController,
+                        controller: passwordController,
                         obscureText: true,
                         style:  TextStyle(
                           color: Colors.white,
@@ -200,9 +212,18 @@ class LoginScreen extends StatelessWidget {
                               height: 38,
                               child: ElevatedButton(
                                 onPressed: () {
-                                  Navigator.push(
-                                      context, MaterialPageRoute(
-                                    builder: (context) => RegistToken(),));
+                                  box.put("password", "${passwordController.text}") ;
+                                  loginDriver.loginUser(
+                                      username: "${box.get("driverName")}",
+                                      password: "${box.get("password")}",
+                                      latitude:  loginController.currentLat.value,
+                                      logitude: loginController.currentLng.value,
+                                      fcmToken: "${box.get("fcmToken")}",
+                                      zone: "TN37",
+                                  ) ;
+                                  print("////${box.get("fcmToken")}/////") ;
+
+                                  Get.to(() => RegistToken());
                                   // Authentication Token
                                 },
                                 style: ElevatedButton.styleFrom(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/view/booking_Scrn.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
-import 'package:nexus_driver_appclone/regist_token.dart';
+import 'package:nexus_driver_appclone/view/regist_token.dart';
 import 'package:nexus_driver_appclone/setings_screen.dart';
 
 class Dashboard extends StatefulWidget {

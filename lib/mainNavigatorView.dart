@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
-import 'package:nexus_driver_appclone/view/dashBoard.dart';
+import 'package:nexus_driver_appclone/view/dashBoardView.dart';
 import 'package:nexus_driver_appclone/jobs_screen.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/profile_screen.dart';
@@ -15,7 +15,7 @@ class MianNavigator extends StatefulWidget {
 class _MianNavigatorState extends State<MianNavigator> {
   int _index = 0;
   final screens = [
-    Dashboard(),
+    DashboardView(),
     JobsScreen(),
     ProfileScreen(),
   ];
