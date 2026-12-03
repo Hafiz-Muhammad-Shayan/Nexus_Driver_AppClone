@@ -8,5 +8,6 @@ import 'package:flutter/material.dart';
     final Color btn1_txtColor = Colors.white;
     final Color icon_color = Color(0xFF39FF14);
     final Color borderColor = Color(0xFF39FF14).withOpacity(0.5);
+    final Color settingcolor = Color(0xFF8CFF3F);
 
 

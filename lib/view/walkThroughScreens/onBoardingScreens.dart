@@ -2,40 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart'; // Aapka color file
-import 'package:nexus_driver_appclone/logIn_screen.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
+import 'package:nexus_driver_appclone/controllers/onBoardingController.dart';
+import 'package:nexus_driver_appclone/view/logIn_screen.dart';
 
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends StatefulWidget {
   const OnboardingScreen({super.key});
 
   @override
+  State<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+void finishOnboarding() {
+  final box = Hive.box("myBox"); // Ya jo box aap use kar rahe hain
+  box.put('isFirstTime', false);
+  // Hive flag save karein taaki dobara yeh screen na aaye
+  Get.offAllNamed(AppRoutes.profileScreen);
+}
+
+
+class _OnboardingScreenState extends State<OnboardingScreen> {
+  final box = Hive.box("myBox"); // Ya jo box aap use kar rahe hain
+  Onboardingcontroller onBordingCntrol = Get.find();
+  PageController pageController = PageController();
+  @override
   Widget build(BuildContext context) {
-    PageController pageController = PageController();
-    var currentIndex = 0.obs;
-    final box = Hive.box("myBox"); // Ya jo box aap use kar rahe hain
 
-    final List onBoardingData = [
-      {
-        "image": "assets/images/slide1.png",
-        "title": "Real-Time Tracking",
-        "desc": "Monitor your delivery routes and live location effortlessly with high precision."
-      },
-      {
-        "image": "assets/images/slide2.png",
-        "title": "Secure Orders",
-        "desc": "Manage driver assignments securely and receive instant updates."
-      },
-      {
-        "image": "assets/images/slide3.png",
-        "title": "Start Earning",
-        "desc": "Accept trips instantly and grow your earnings right from your mobile app."
-      },
-    ];
 
-    // void finishOnboarding() {
-    //   // Hive flag save karein taaki dobara yeh screen na aaye
-    //   box.put('isFirstTime', false);
-    //   Get.offAll(() => const LoginScreen());
-    // }
+
+
 
     return Scaffold(
       body: Stack(
@@ -55,32 +50,15 @@ class OnboardingScreen extends StatelessWidget {
             ),
           ),
 
-          // 3. Top Skip Button
-          Positioned(
-            top: 50,
-            right: 20,
-            child: TextButton(
-              onPressed: finishOnboarding,
-              child: const Text(
-                "Skip",
-                style: TextStyle(
-                  color: Color(0xFF39FF14),
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-            ),
-          ),
-
-          // 4. PageView Content
+          // 3. PageView Content
           PageView.builder(
             controller: pageController,
-            itemCount: onBoardingData.length,
+            itemCount: onBordingCntrol.onBoardingData.length,
             onPageChanged: (index) {
-              currentIndex.value = index;
+              onBordingCntrol.currentIndex.value = index;
             },
             itemBuilder: (context, index) {
-              var data = onBoardingData[index];
+              var data = onBordingCntrol.onBoardingData[index];
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24.0),
                 child: Column(
@@ -141,6 +119,25 @@ class OnboardingScreen extends StatelessWidget {
             },
           ),
 
+          // 4. Top Skip Button
+          Positioned(
+            top: 50,
+            right: 20,
+            child: TextButton(
+              child: Text(
+                "Skip",
+                style: TextStyle(
+                  color: Color(0xFF39FF14),
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              onPressed: () {
+                finishOnboarding() ;
+              },
+            ),
+          ),
+
           // 5. Bottom Navigation & Indicators
           Positioned(
             bottom: 40,
@@ -152,18 +149,18 @@ class OnboardingScreen extends StatelessWidget {
                 // Dots Indicator
                 Obx(() => Row(
                   children: List.generate(
-                    onBoardingData.length,
+                    onBordingCntrol.onBoardingData.length,
                         (index) => AnimatedContainer(
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.only(right: 6),
-                      width: currentIndex.value == index ? 28 : 8,
+                      width: onBordingCntrol.currentIndex.value == index ? 28 : 8,
                       height: 8,
                       decoration: BoxDecoration(
-                        color: currentIndex.value == index
+                        color: onBordingCntrol.currentIndex.value == index
                             ? const Color(0xFF39FF14)
                             : Colors.grey.withOpacity(0.5),
                         borderRadius: BorderRadius.circular(4),
-                        boxShadow: currentIndex.value == index
+                        boxShadow: onBordingCntrol.currentIndex.value == index
                             ? [
                           BoxShadow(
                             color: const Color(0xFF39FF14).withOpacity(0.6),
@@ -181,7 +178,7 @@ class OnboardingScreen extends StatelessWidget {
                   height: 45,
                   child: ElevatedButton(
                     onPressed: () {
-                      if (currentIndex.value < onBoardingData.length - 1) {
+                      if (onBordingCntrol.currentIndex.value < onBordingCntrol.onBoardingData.length - 1) {
                         pageController.nextPage(
                           duration: const Duration(milliseconds: 300),
                           curve: Curves.easeInOut,
@@ -205,7 +202,7 @@ class OnboardingScreen extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 24),
                     ),
                     child: Obx(() => Text(
-                      currentIndex.value == onBoardingData.length - 1
+                      onBordingCntrol.currentIndex.value == onBordingCntrol.onBoardingData.length - 1
                           ? "Get Started"
                           : "Next",
                       style: const TextStyle(

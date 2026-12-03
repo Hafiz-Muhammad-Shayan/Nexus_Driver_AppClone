@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:nexus_driver_appclone/controllers/dashBoardController.dart';
 import 'package:nexus_driver_appclone/view/booking_Scrn.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/view/regist_token.dart';
 import 'package:nexus_driver_appclone/setings_screen.dart';
 
-class Dashboard extends StatefulWidget {
-  const Dashboard({super.key});
+class DashboardView extends StatefulWidget {
+  const DashboardView({super.key});
 
   @override
-  State<Dashboard> createState() => _DashboardState();
+  State<DashboardView> createState() => _DashboardViewState();
 }
 
-class _DashboardState extends State<Dashboard> {
+class _DashboardViewState extends State<DashboardView> {
+  Dashboardcontroller dashboardcontroller = Get.find();
+  final box = Hive.box("myBox");
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -33,9 +39,12 @@ class _DashboardState extends State<Dashboard> {
 
           SafeArea(
               child: Padding(
-                padding: const EdgeInsets.only(top: 20,left: 20,right: 20),
+                padding: const EdgeInsets.only(top: 0,left: 20,right: 20),
                 child: Column(
                   children: [
+                    SizedBox(
+                      height: Get.height * 0.05,
+                    ),
                     Row(
                       children: [
                         Text(
@@ -49,27 +58,34 @@ class _DashboardState extends State<Dashboard> {
 
                         Spacer(),
 
-                        Container(
-                          width: 40,
-                          height: 40,
-                            decoration: BoxDecoration(
-                              color: Color(0xFF00100C),
-                              shape: BoxShape.circle,
-                              border: Border.all(
-                                color: borderColor,
-                                width: 1.5,
-                              )
-                            ),
-                            child: Icon(
-                                Icons.power_settings_new_sharp,
-                              color: icon_color,
-                                size: 20,
-                            )),
+                        InkWell(
+                          onTap: (){
+                            box.put("isLogin", false) ;
+                            dashboardcontroller.logOutUser() ;
+                            print("logout hogya") ;
+                          },
+                          child: Container(
+                            width: 40,
+                            height: 40,
+                              decoration: BoxDecoration(
+                                color: Color(0xFF00100C),
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: borderColor,
+                                  width: 1.5,
+                                )
+                              ),
+                              child: Icon(
+                                  Icons.power_settings_new_sharp,
+                                color: icon_color,
+                                  size: 20,
+                              )),
+                        ),
                       ],
                     ),
 
                     SizedBox(
-                      height: 40,
+                      height: Get.height * 0.04,
                     ),
 
                     Row(
@@ -78,6 +94,12 @@ class _DashboardState extends State<Dashboard> {
                             width: 50,
                             height: 50,
                             decoration: BoxDecoration(
+                              image: DecorationImage(
+                                  image: NetworkImage(
+                                    "${box.get("driverImage")}",
+                                  ),
+                                fit: BoxFit.cover,
+                              ),
                                 color: Color(0xFF00100C),
                                 shape: BoxShape.circle,
                                 border: Border.all(
@@ -85,14 +107,10 @@ class _DashboardState extends State<Dashboard> {
                                   width: 1.5,
                                 )
                             ),
-                            child: Icon(
-                              Icons.person,
-                              color: Color(0xFF39FF14),
-                              size: 25,
-                            ),
+                          
                         ),
                         SizedBox(
-                          width: 10,
+                          width: Get.width * 0.02,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -111,7 +129,7 @@ class _DashboardState extends State<Dashboard> {
                             Padding(
                               padding: const EdgeInsets.only(left: 3,top: 3),
                               child: Text(
-                                  "01",
+                                  "${box.get("driverName")}",
                                 style: TextStyle(
                                   color: icon_color,
                                   fontWeight: FontWeight.bold,
@@ -207,7 +225,7 @@ class _DashboardState extends State<Dashboard> {
                     ),
 
                     SizedBox(
-                      height: 20,
+                      height: Get.height * 0.01,
                     ),
 
                     Row(
@@ -217,7 +235,7 @@ class _DashboardState extends State<Dashboard> {
                             color: icon_color,
                         ),
                         SizedBox(
-                          width: 10,
+                          width: Get.width * 0.03,
                         ),
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -231,7 +249,7 @@ class _DashboardState extends State<Dashboard> {
                               ),
                             ),
                             SizedBox(
-                              height: 5,
+                              height: Get.height * 0.001,
                             ),
                             Text(
                               "Karachi, Sindhi, , Pakistan",
@@ -247,12 +265,12 @@ class _DashboardState extends State<Dashboard> {
                     ),
 
                     SizedBox(
-                      height: 20,
+                      height: Get.height * 0.02,
                     ),
 
                     SizedBox(
                       width: double.infinity,
-                      height: 48,
+                      height: Get.height * 0.06,
                       child: OutlinedButton(
                         onPressed: () {},
                         style: OutlinedButton.styleFrom(
@@ -275,7 +293,7 @@ class _DashboardState extends State<Dashboard> {
                             ),
 
                             SizedBox(
-                              width: 15,
+                              width: Get.width * 0.03,
                             ),
 
                             Text(
@@ -300,7 +318,7 @@ class _DashboardState extends State<Dashboard> {
                     ),
 
                     SizedBox(
-                      height: 20,
+                      height: Get.height * 0.08,
                     ),
 
                     Center(
@@ -351,7 +369,7 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                           SizedBox(
-                            width: 10,
+                            width: Get.width * 0.03,
                           ),
                           InkWell(
                             onTap: () {
@@ -405,7 +423,7 @@ class _DashboardState extends State<Dashboard> {
                     ),
 
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.009,
                     ),
 
                     Center(
@@ -456,7 +474,7 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                           SizedBox(
-                            width: 10,
+                            width: Get.width * 0.03,
                           ),
                           InkWell(
                             onTap: () {
@@ -510,7 +528,7 @@ class _DashboardState extends State<Dashboard> {
                     ),
 
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.009,
                     ),
 
                     Center(
@@ -561,7 +579,7 @@ class _DashboardState extends State<Dashboard> {
                             ),
                           ),
                           SizedBox(
-                            width: 10,
+                            width: Get.width * 0.03,
                           ),
                           InkWell(
                             onTap: () {

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/controllers/settingController.dart';
 
 class SetingsScreen extends StatefulWidget {
   const SetingsScreen({super.key});
@@ -9,11 +11,11 @@ class SetingsScreen extends StatefulWidget {
 }
 
 class _SetingsScreenState extends State<SetingsScreen> {
+  final Settingcontroller settingcontroller = Get.find();
   @override
   Widget build(BuildContext context) {
     var iconColor = Color(0xFF8CFF3F);
-    bool light = true;
-    double coHeight = 60;
+    double coHeight =  Get.height * 0.06;
     List<String> textList = ["Night Mode","Change Brightness","Add Message Template","Sync Settings","Navigation Type","Privacy Policy","Hide Earning","Delete Account"];
 
     return Scaffold(
@@ -35,9 +37,12 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
           SafeArea(
               child: Padding(
-                padding: const EdgeInsets.only(top: 40,left: 20,right: 20),
+                padding: const EdgeInsets.only(top: 0,left: 20,right: 20),
                 child: Column(
                   children: [
+                    SizedBox(
+                      height: Get.height * 0.01,
+                    ),
                     Row(
                       children: [
                         InkWell(
@@ -51,15 +56,13 @@ class _SetingsScreenState extends State<SetingsScreen> {
                           },
                         ),
                         Spacer(),
-                        Padding(
-                          padding: const EdgeInsets.only(left: 25),
-                          child: Text(
-                            "Settings",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 23,
-                              fontWeight: FontWeight.bold,
-                            ),
+                        Spacer(),
+                        Text(
+                          "Settings",
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 23,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
                         Spacer(),
@@ -67,7 +70,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       ],
                     ),
                     SizedBox(
-                      height: 50,
+                      height: Get.height * 0.05,
                     ),
 
                     Container(
@@ -99,23 +102,20 @@ class _SetingsScreenState extends State<SetingsScreen> {
                               ),
                           ),
                           Spacer(),
-                          Switch(
-                              value:light,
-                              activeThumbColor: borderColor,
-                              onChanged: (bool value) {
-                                setState(() {
-                                  light = value;
-                                }
-                                );
-                              },
-                          ),
+                          Obx(() => Switch(
+                            value:settingcontroller.isNightMode.value,
+                            activeThumbColor: borderColor,
+                            onChanged: (bool value) {
+                              settingcontroller.toggleSwitch1(value) ;
+                            },
+                          ),),
 
                         ],
                       ),
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -161,7 +161,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                        height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -208,7 +208,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -255,7 +255,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -302,7 +302,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -349,7 +349,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -381,23 +381,20 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             ),
                           ),
                           Spacer(),
-                          Switch(
-                            value:light,
+                          Obx(() => Switch(
+                            value:settingcontroller.ishideEarning.value,
                             activeThumbColor: borderColor,
                             onChanged: (bool value) {
-                              setState(() {
-                                light = value;
-                              }
-                              );
+                              settingcontroller.toggleSwitch2(value) ;
                             },
-                          ),
+                          ),),
 
                         ],
                       ),
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
 
                     Container(
@@ -444,11 +441,12 @@ class _SetingsScreenState extends State<SetingsScreen> {
 
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
                   ],
                 ),
-              )),
+              ),
+          ),
         ],
       ),
     );

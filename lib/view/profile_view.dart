@@ -4,6 +4,7 @@ import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/AppPages/app_pages.dart';
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
+import 'package:nexus_driver_appclone/snackBars/apiSnackbar.dart';
 
 import '../AppColors/colors.dart';
 class ProfileView extends StatefulWidget {
@@ -148,6 +149,10 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                             child: ListTile(
                               onTap: () {
                                 box.put("driverName", "${driver.username}");
+                                box.put("driverEmail", "${driver.email}");
+                                box.put("driverImage", "${driver.image}");
+                                box.put("driverAddress", "${driver.address}");
+                                box.put("driverId", driver.id);
                                 Get.offNamed(AppRoutes.loginScreen);
 
                               },
@@ -224,7 +229,7 @@ class _ProfileViewState extends State<ProfileView> {
           // Dark overlay
           Positioned.fill(
             child: Container(
-              color: Colors.black.withValues(alpha: 0.30),
+              color: Colors.black.withValues(alpha: 0.60),
             ),
           ),
 
@@ -246,17 +251,17 @@ class _ProfileViewState extends State<ProfileView> {
                       // ================= LOGO =================
                       Image.asset(
                         "assets/images/cabFlow_logo.png",
-                        width: 300,
+                        width: Get.width * 0.8,
                         fit: BoxFit.contain,
                       ),
 
                       SizedBox(
-                        height: 85,
+                        height: Get.height * 0.1,
                       ),
 
                       // ================= AUTHENTICATION TOKEN =================
                       Container(
-                        height: 68,
+                        height: Get.height * 0.07,
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(15),
                           border: Border.all(
@@ -267,6 +272,7 @@ class _ProfileViewState extends State<ProfileView> {
                         child: TextFormField(
                           keyboardType: TextInputType.number,
                           controller: idcontroller,
+                          cursorColor: Color(0xFF39FF14).withOpacity(0.5),
                           onTap: (){},
                           maxLines: null,
                           minLines: null,
@@ -302,12 +308,12 @@ class _ProfileViewState extends State<ProfileView> {
                       ),
 
                       SizedBox(
-                        height: 25,
+                        height: Get.height * 0.02,
                       ),
                       // ================= AUTHENTICATE =================
                       SizedBox(
                         width: double.infinity,
-                        height: 68,
+                        height: Get.height * 0.07,
                         child: OutlinedButton(
                           onPressed: usercontroller.isLoading.value
                               ? null // Disable button while loading
@@ -335,12 +341,7 @@ class _ProfileViewState extends State<ProfileView> {
                                 );
                               }
                             } else {
-                              Get.snackbar(
-                                "Error",
-                                "Please enter a valid numeric ID",
-                                backgroundColor: Colors.red,
-                                colorText: Colors.white,
-                              );
+                              Apisnackbar.showApiSnackbar("Error","Please enter a valid numeric ID", ) ;
                             }
                           },
                           style: OutlinedButton.styleFrom(

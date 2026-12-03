@@ -1,8 +1,9 @@
 
 import 'package:flutter/foundation.dart';
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
-import 'package:nexus_driver_appclone/api_services/api_services.dart';
+import 'package:nexus_driver_appclone/api_services/driverAuthentication.dart';
 import 'package:nexus_driver_appclone/models/drivers_model.dart';
 
 class Usercontroller extends GetxController {
@@ -13,7 +14,7 @@ class Usercontroller extends GetxController {
     getCurrentLocation();
   }
 
-  ApiServices apiServices = ApiServices() ;
+  AuthenticateDrivers apiServices = AuthenticateDrivers() ;
 
   Rxn<drivers_model> user = Rxn<drivers_model>() ;
   RxBool isLoading = false.obs;
@@ -21,6 +22,7 @@ class Usercontroller extends GetxController {
   var currentLat = 0.0.obs;
   var currentLng = 0.0.obs;
   var hasCurrentLocation = false.obs;
+  var zone = "".obs;
   // var isLoading = false.obs;
 
   Future<void> getCurrentLocation() async {
@@ -72,7 +74,7 @@ class Usercontroller extends GetxController {
       currentLat.value = position.latitude ;
       currentLng.value = position.longitude ;
       hasCurrentLocation.value = true ;
-      Get.snackbar("Success", "Live Current Location Fetched!");
+      // Get.snackbar("Success", "Live Current Location Fetched!");
       print("Live Location -> Lat: ${currentLat.value}, Lng: ${currentLng.value}");
     } catch(e) {
       Get.snackbar("Error", "$e");
@@ -93,14 +95,37 @@ class Usercontroller extends GetxController {
       final response = await apiServices.getUser(id);
       print(id);
 
-      if (response.statusCode == 200) {
-        user.value = drivers_model.fromJson(response.data);
+      if (response!.statusCode == 200) {
+        user.value = drivers_model.fromJson(response!.data);
       }
 
     }catch (e){
       print("error = $e") ;
     } finally {
       isLoading.value = false;
+    }
+  }
+
+
+  Future<String> getZoneCode(double latitude, double longitude) async {
+    try {
+      List<Placemark> placemarks = await placemarkFromCoordinates(latitude, longitude);
+
+      if (placemarks.isNotEmpty) {
+        String? fullPostcode = placemarks.first.postalCode;
+
+        if (fullPostcode != null && fullPostcode.isNotEmpty) {
+          String zoneCode = fullPostcode.trim().split(' ').first.toUpperCase();
+          zone.value = zoneCode ;
+          print("============== $zoneCode =============");
+          return zoneCode;
+
+        }
+      }
+      return "UNKNOWN";
+    } catch (e) {
+      print("Postcode zone error: $e");
+      return "UNKNOWN";
     }
   }
 

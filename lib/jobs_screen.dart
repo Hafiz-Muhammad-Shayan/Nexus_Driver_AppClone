@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:nexus_driver_appclone/jobs.dart';
-import 'package:nexus_driver_appclone/mian_navigator.dart';
+import 'package:nexus_driver_appclone/mainNavigatorView.dart';
 
 class JobsScreen extends StatelessWidget {
   const JobsScreen({super.key});
@@ -36,13 +37,13 @@ class JobsScreen extends StatelessWidget {
           ),
 
           SafeArea(
-              child: Column(
-          children: [
+          child: Column(
+            children: [
           SizedBox(
-              height: 30,
+              height: Get.height * 0.005,
             ),
           Container(
-            height: 50,
+            height: Get.height * 0.05,
             width: double.infinity,
             decoration: BoxDecoration(
               image: DecorationImage(
@@ -60,7 +61,7 @@ class JobsScreen extends StatelessWidget {
                     onTap: (){
                       Navigator.push(
                           context, MaterialPageRoute(
-                        builder: (context) => MianNavigator(),));
+                        builder: (context) => MainNavigatorView(),));
                     },
                     child: Icon(
                         Icons.arrow_back,
@@ -84,15 +85,15 @@ class JobsScreen extends StatelessWidget {
 
           ),
           SizedBox(
-            height: 20,
+            height: Get.height * 0.02,
           ),
           Padding(
             padding:EdgeInsets.symmetric(horizontal: 20),
             child: Row(
               children: [
                 Container(
-                  height: 45,
-                  width: 45,
+                  height: Get.height * 0.08,
+                  width: Get.width * 0.1,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
                     gradient: LinearGradient(
@@ -122,7 +123,7 @@ class JobsScreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(
-                  width: 20,
+                  width: Get.width * 0.05,
                 ),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -138,7 +139,7 @@ class JobsScreen extends StatelessWidget {
                           ),
                         ),
                         SizedBox(
-                          width: 5,
+                          width: Get.width * 0.01,
                         ),
                         Text(
                           "You have done your job,",
@@ -151,6 +152,9 @@ class JobsScreen extends StatelessWidget {
 
 
                       ],
+                    ),
+                    SizedBox(
+                      height: Get.height * 0.001,
                     ),
                     Row(
                       children: [
@@ -172,7 +176,7 @@ class JobsScreen extends StatelessWidget {
             ),
           ),
           SizedBox(
-              height: 20,
+              height: Get.height * 0.001,
             ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -251,8 +255,8 @@ class JobsScreen extends StatelessWidget {
                       iconDisabledColor: Colors.grey,
                       ),
                       dropdownStyleData: DropdownStyleData(
-                      maxHeight: 200,
-                      width: 320,
+                      maxHeight: Get.width * 0.6,
+                      width: Get.width * 0.9,
                       decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(14),
                       // color: Colors.redAccent,
@@ -283,7 +287,7 @@ class JobsScreen extends StatelessWidget {
             ),
           ),
           SizedBox(
-            height: 10,
+            height: Get.height * 0.01,
           ),
           Expanded(
             child: Container(

@@ -1,0 +1,8 @@
+
+import 'package:get/get.dart';
+import 'package:nexus_driver_appclone/controllers/user_controller.dart';
+
+class Authencontroller extends GetxController {
+
+
+}

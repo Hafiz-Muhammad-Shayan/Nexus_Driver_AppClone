@@ -1,313 +1,391 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/profile_text.dart';
+import 'package:nexus_driver_appclone/setings_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final box = Hive.box("mybox");
+    final Box box = Hive.box("myBox");
+
+    final String driverName = (box.get("driverName") ?? "Driver Name").toString();
+    final String driverEmail = (box.get("driverEmail") ?? "driver@example.com").toString();
+    final String driverImage = (box.get("driverImage") ?? "").toString();
+    final String driverAddress = (box.get("driverAddress") ??
+        "ROSELANDS RESIDENTIAL HOME, CACKLE STREET, BREDE, RYE TN31 6EB")
+        .toString();
+    final String driverId = (box.get("driverId") ?? "01").toString();
+
+    // Dynamic responsive dimensions using GetX
+    final double hPad = (Get.width * 0.05).clamp(14.0, 28.0);
+    final double titleSize = (Get.width * 0.052).clamp(18.0, 24.0);
+    final double nameSize = (Get.width * 0.052).clamp(18.0, 24.0);
+    final double bodySize = (Get.width * 0.032).clamp(11.5, 14.5);
+    final double sectionTitleSize = (Get.width * 0.034).clamp(12.0, 15.0);
+    final double avatarRadius = (Get.width * 0.12).clamp(38.0, 56.0);
+    final double buttonHeight = (Get.height * 0.065).clamp(48.0, 60.0);
 
     return Scaffold(
+      backgroundColor: const Color(0xFF00130D),
       body: Stack(
         children: [
           Positioned.fill(
-            child: Container(
-              color: Color(0xFF00130D),
+            child: Image.asset(
+              "assets/images/settingsBackgroundPic.png",
+              fit: BoxFit.cover,
             ),
           ),
-
           Positioned.fill(
             child: Container(
-              color: Colors.black.withOpacity(0.10),
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [
+                    const Color(0xFF00130D).withValues(alpha: 0.85),
+                    const Color(0xFF001D14).withValues(alpha: 0.95),
+                  ],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
+              ),
             ),
           ),
-
-          SizedBox(
-            height: MediaQuery.of(context).size.height * 1,
-            width: MediaQuery.of(context).size.width * 1,
-              child: Column(
-                children: [
-                  Row(
+          SafeArea(
+            child: Column(
+              children: [
+                // Top Header Bar
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: hPad,
+                    vertical: Get.height * 0.015,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Expanded(
-                        child: Container(
-                          height: 180,
-                          width: 50,
+                      Text(
+                        "DRIVER PROFILE",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: titleSize,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 1.2,
+                          shadows: const [
+                            Shadow(
+                              color: Color(0xFF39FF14),
+                              blurRadius: 10,
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {
+                        Get.toNamed(AppRoutes.settingsScreen) ;
+                        },
+                        icon: Container(
+                          padding: EdgeInsets.all(Get.width * 0.02),
                           decoration: BoxDecoration(
-                            image: DecorationImage(
-                                image: AssetImage(
-                                    "assets/images/profileScreenBackground.png",
-
-                                ),
-                              fit: BoxFit.fill,
-                              opacity: 0.3,
+                            shape: BoxShape.circle,
+                            color: const Color(0xFF0A2218),
+                            border: Border.all(
+                              color: borderColor,
+                              width: 1.5,
                             ),
                           ),
-                          child: Padding(
-                            padding: EdgeInsets.only(top: 30),
-                            child: Column(
-                              children: [
-                                Container(
-                                  height: 80,
-                                  width: 80,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(
-                                      color: Color(0xFF00FF66),
-                                      width: 2.5,
-                                    ),
-                                    image: DecorationImage(
-                                        image: AssetImage(
-                                          "assets/images/profilePic.png",
-
-                                        ),
-                                      fit: BoxFit.fill,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 15,
-                                ),
-                                Text(
-                                    "01",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 20,
-                                  ),
-                                ),
-                                SizedBox(
-                                  height: 5,
-                                ),
-                                Row(
-                                  children: [
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Icon(
-                                      Icons.location_pin,
-                                      color: icon_color,
-                                      size: 20,
-                                    ),
-                                    SizedBox(
-                                      width: 5,
-                                    ),
-                                    Text(
-                                      "ROSELANDS RESIDENTAIL HOME,CACKLE STREET,BREEK",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 12,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-
-
-                              ],
-                            ),
+                          child: Icon(
+                            Icons.settings_outlined,
+                            color: icon_color,
+                            size: (Get.width * 0.05).clamp(18.0, 24.0),
                           ),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(
-                    height: 20,
-                  ),
-                  Padding(
-                    padding: EdgeInsets.only(left: 15,right: 15),
-                    child: Container(
-                      height: 450,
-                      width: double.infinity,
-                      decoration: BoxDecoration(
-                        color: Colors.grey.withOpacity(0.12),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.only(left: 90,top: 55),
-                        child: SingleChildScrollView(
+                ),
+
+                // Scrollable Body
+                Expanded(
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: hPad,
+                      vertical: Get.height * 0.012,
+                    ),
+                    child: Column(
+                      children: [
+                        // Header Profile Card
+                        Container(
+                          width: double.infinity,
+                          padding: EdgeInsets.symmetric(
+                            vertical: Get.height * 0.028,
+                            horizontal: hPad,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0A2218).withValues(alpha: 0.8),
+                            borderRadius: BorderRadius.circular(Get.width * 0.05),
+                            border: Border.all(
+                              color: btn1_borderColor.withValues(alpha: 0.6),
+                              width: 1.5,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: const Color(0xFF39FF14).withValues(alpha: 0.15),
+                                blurRadius: 20,
+                                spreadRadius: 2,
+                              ),
+                            ],
+                          ),
                           child: Column(
                             children: [
-                              ProfileText(
-                                txt1: "Full Name",
-                                txt2: "${box.get("username")}",
-                              ),
-                              ProfileText(
-                                txt1: "Email",
-                                txt2: "${box.get("userEmail")}",
-                              ),
-                              Padding(
-                            padding: EdgeInsets.only(bottom: 10),
-                            child: Row(
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "Address",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w600,
-
-                                      ),
-                                    ),
-                                    Text(
-                                      "ROSELANDS RESIDENTIAL",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.bold,
-                                        shadows: [
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                          ]
-                                      ),
-                                    ),
-                                    Text(
-                                      "HOME,CACKLE STREET,",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.bold,
-                                        shadows: [
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                          ]
-                                      ),
-                                    ),
-                                    Text(
-                                      "BREDE,RYE TN31 6EB",
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.bold,
-                                        shadows: [
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                            Shadow(
-                                              color: Color(0xFF6FED25),
-                                              blurRadius: 15,
-                                            ),
-                                          ]
-                                      ),
+                              Container(
+                                padding: EdgeInsets.all(Get.width * 0.008),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: const LinearGradient(
+                                    colors: [Color(0xFF39FF14), Color(0xFF2F8F46)],
+                                  ),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: const Color(0xFF39FF14).withValues(alpha: 0.4),
+                                      blurRadius: 15,
+                                      spreadRadius: 2,
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
-                          ),
-                              Padding(
-                                padding: EdgeInsets.only(bottom: 10),
-                                child: Row(
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          "Address",
-                                          style: TextStyle(
-                                            color: Colors.white,
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w600,
-
-                                          ),
-                                        ),
-                                        Row(
-                                          children: [
-                                            Text(
-                                              "5463787652",
-                                              style: TextStyle(
-                                                color: Colors.white,
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.bold,
-                                                shadows: [
-                                                    Shadow(
-                                                      color: Color(0xFF6FED25),
-                                                      blurRadius: 15,
-                                                    ),
-                                                    Shadow(
-                                                      color: Color(0xFF6FED25),
-                                                      blurRadius: 15,
-                                                    ),
-                                                  ]
-                                              ),
-                                            ),
-                                            
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                child: CircleAvatar(
+                                  radius: avatarRadius,
+                                  backgroundColor: const Color(0xFF00130D),
+                                  backgroundImage: driverImage.isNotEmpty
+                                      ? NetworkImage(driverImage)
+                                      : const AssetImage("assets/images/profilePic.png")
+                                  as ImageProvider,
+                                  child: driverImage.isEmpty
+                                      ? Icon(
+                                    Icons.person,
+                                    size: avatarRadius * 1.05,
+                                    color: icon_color,
+                                  )
+                                      : null,
                                 ),
                               ),
-                              ProfileText(
-                                txt1: "Joining Date",
-                                txt2: "05-08-2026",
+                              SizedBox(height: Get.height * 0.016),
+                              Text(
+                                driverName.toUpperCase(),
+                                textAlign: TextAlign.center,
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: nameSize,
+                                  letterSpacing: 0.8,
+                                ),
                               ),
-                              ProfileText(
-                                txt1: "Allotted vehicle",
-                                txt2: "SALOON",
+                              SizedBox(height: Get.height * 0.008),
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: Get.width * 0.036,
+                                  vertical: Get.height * 0.005,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: btn1Color.withValues(alpha: 0.4),
+                                  borderRadius: BorderRadius.circular(20),
+                                  border: Border.all(
+                                    color: btn1_borderColor,
+                                    width: 1,
+                                  ),
+                                ),
+                                child: Text(
+                                  "DRIVER ID: #$driverId",
+                                  style: TextStyle(
+                                    color: icon_color,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: bodySize,
+                                    letterSpacing: 1,
+                                  ),
+                                ),
                               ),
-                              ProfileText(
-                                txt1: "CURRENT vehicle",
-                                txt2: "SALOON",
-                              ),
-                              InkWell(
-                                onTap: (){},
-                                child: Row(
-                                  children: [
-                                    Text(
-                                        "View Document",
+                              SizedBox(height: Get.height * 0.014),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Icon(
+                                    Icons.location_on,
+                                    color: icon_color,
+                                    size: (Get.width * 0.045).clamp(16.0, 22.0),
+                                  ),
+                                  SizedBox(width: Get.width * 0.015),
+                                  Expanded(
+                                    child: Text(
+                                      driverAddress,
+                                      textAlign: TextAlign.center,
+                                      maxLines: 2,
+                                      overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: Color(0xBE2CFF06),
-                                        shadows: [
-                                          Shadow(
-                                              color: Color(0xFF6FED25),
-                                            blurRadius: 15,
-                                          ),
-                                          Shadow(
-                                            color: Color(0xFF6FED25),
-                                            blurRadius: 15,
-                                          ),
-                                        ]
+                                        color: Colors.white.withValues(alpha: 0.85),
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: bodySize,
                                       ),
                                     ),
-                                  ],
-                                ),
+                                  ),
+                                ],
                               ),
-
-
-
                             ],
                           ),
                         ),
-                      ),
+
+                        SizedBox(height: Get.height * 0.024),
+
+                        // Personal Information Section
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            "PERSONAL INFORMATION",
+                            style: TextStyle(
+                              color: const Color(0xFF6DFF82),
+                              fontSize: sectionTitleSize,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: Get.height * 0.012),
+
+                        Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0A2218).withValues(alpha: 0.65),
+                            borderRadius: BorderRadius.circular(Get.width * 0.04),
+                            border: Border.all(
+                              color: borderColor.withValues(alpha: 0.3),
+                              width: 1,
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              ProfileText(
+                                icon: Icons.person_outline,
+                                txt1: "FULL NAME",
+                                txt2: driverName,
+                              ),
+                              const Divider(color: Colors.white10, height: 1),
+                              ProfileText(
+                                icon: Icons.email_outlined,
+                                txt1: "EMAIL",
+                                txt2: driverEmail,
+                              ),
+                              const Divider(color: Colors.white10, height: 1),
+                              ProfileText(
+                                icon: Icons.map_outlined,
+                                txt1: "ADDRESS",
+                                txt2: driverAddress,
+                              ),
+                              const Divider(color: Colors.white10, height: 1),
+                              const ProfileText(
+                                icon: Icons.calendar_today_outlined,
+                                txt1: "JOINING DATE",
+                                txt2: "05-08-2026",
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        SizedBox(height: Get.height * 0.024),
+
+                        // Vehicle Information Section
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            "VEHICLE INFORMATION",
+                            style: TextStyle(
+                              color: const Color(0xFF6DFF82),
+                              fontSize: sectionTitleSize,
+                              fontWeight: FontWeight.bold,
+                              letterSpacing: 1.1,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: Get.height * 0.012),
+
+                        Container(
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF0A2218).withValues(alpha: 0.65),
+                            borderRadius: BorderRadius.circular(Get.width * 0.04),
+                            border: Border.all(
+                              color: borderColor.withValues(alpha: 0.3),
+                              width: 1,
+                            ),
+                          ),
+                          child: const Column(
+                            children: [
+                              ProfileText(
+                                icon: Icons.directions_car_outlined,
+                                txt1: "ALLOTTED VEHICLE",
+                                txt2: "SALOON",
+                              ),
+                              Divider(color: Colors.white10, height: 1),
+                              ProfileText(
+                                icon: Icons.local_taxi_outlined,
+                                txt1: "CURRENT VEHICLE",
+                                txt2: "SALOON",
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        SizedBox(height: Get.height * 0.028),
+
+                        // Action Button
+                        SizedBox(
+                          width: double.infinity,
+                          height: buttonHeight,
+                          child: OutlinedButton.icon(
+                            onPressed: () {
+                              Get.snackbar(
+                                "Document",
+                                "Driver Documents View",
+                                backgroundColor: const Color(0xFF0A2218),
+                                colorText: Colors.white,
+                                borderColor: btn1_borderColor,
+                                borderWidth: 1,
+                                icon: Icon(Icons.file_present, color: icon_color),
+                              );
+                            },
+                            icon: Icon(
+                              Icons.description_outlined,
+                              color: icon_color,
+                              size: (Get.width * 0.055).clamp(20.0, 26.0),
+                            ),
+                            label: Text(
+                              "VIEW DOCUMENT",
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: (Get.width * 0.038).clamp(13.5, 17.0),
+                                letterSpacing: 1.1,
+                                color: const Color(0xFF6FED25),
+                              ),
+                            ),
+                            style: OutlinedButton.styleFrom(
+                              backgroundColor: const Color(0xFF0A2218).withValues(alpha: 0.7),
+                              side: BorderSide(
+                                color: btn1_borderColor,
+                                width: 1.5,
+                              ),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(Get.width * 0.035),
+                              ),
+                            ),
+                          ),
+                        ),
+
+                        SizedBox(height: Get.height * 0.035),
+                      ],
                     ),
                   ),
-
-
-                ],
-              ),),
-
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

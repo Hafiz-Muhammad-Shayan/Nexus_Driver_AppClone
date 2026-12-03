@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
 
 class BookingScrn extends StatelessWidget {
@@ -6,8 +7,8 @@ class BookingScrn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    double conHeight = 160;
-    double conWidth = 120;
+    double conHeight = Get.height * 0.19;
+    double conWidth = Get.width * 0.10;
     var conBorder = Color(0xFF4CFF1A).withOpacity(0.40);
     var conDash = Color(0xFF78FF35);
     var fontColor = Color(0xFF78FF35);
@@ -30,9 +31,12 @@ class BookingScrn extends StatelessWidget {
 
           SafeArea(
               child: Padding(
-                padding: const EdgeInsets.only(top: 25,left: 20,right: 20),
+                padding: const EdgeInsets.only(top: 0,left: 20,right: 20),
                 child: Column(
                   children: [
+                    SizedBox(
+                      height: Get.height * 0.07,
+                    ),
                     Row(
                       children: [
                         InkWell(
@@ -62,7 +66,7 @@ class BookingScrn extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
-                      height: 50,
+                      height: Get.height * 0.15,
                     ),
                     Row(
                       children: [
@@ -259,7 +263,7 @@ class BookingScrn extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
                     Row(
                       children: [
@@ -456,7 +460,7 @@ class BookingScrn extends StatelessWidget {
                       ],
                     ),
                     SizedBox(
-                      height: 10,
+                      height: Get.height * 0.01,
                     ),
                     Row(
                       children: [

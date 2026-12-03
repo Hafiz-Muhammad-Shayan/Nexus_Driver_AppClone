@@ -5,14 +5,14 @@ import 'package:nexus_driver_appclone/jobs_screen.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/profile_screen.dart';
 
-class MianNavigator extends StatefulWidget {
-  const MianNavigator({super.key});
+class MainNavigatorView extends StatefulWidget {
+  const MainNavigatorView({super.key});
 
   @override
-  State<MianNavigator> createState() => _MianNavigatorState();
+  State<MainNavigatorView> createState() => _MainNavigatorViewState();
 }
 
-class _MianNavigatorState extends State<MianNavigator> {
+class _MainNavigatorViewState extends State<MainNavigatorView> {
   int _index = 0;
   final screens = [
     DashboardView(),

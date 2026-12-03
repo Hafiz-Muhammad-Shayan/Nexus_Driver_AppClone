@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
-import 'package:nexus_driver_appclone/view/dashBoard.dart';
-import 'package:nexus_driver_appclone/mian_navigator.dart';
+import 'package:nexus_driver_appclone/api_services/ntg.dart';
+import 'package:nexus_driver_appclone/view/dashBoardView.dart';
+import 'package:nexus_driver_appclone/mainNavigatorView.dart';
 import 'package:hive/hive.dart';
 class RegistToken extends StatefulWidget {
   const RegistToken({super.key});
@@ -11,14 +12,9 @@ class RegistToken extends StatefulWidget {
 }
 
 class _RegistTokenState extends State<RegistToken> {
-  final box = Hive.box("mybox");
-  TextEditingController emailCon = TextEditingController(text: "");
-  String get driverEmail => box.get("userEmail",defaultValue: "someone@gmail.com");
+  final box = Hive.box("myBox");
+  TextEditingController ntgController = TextEditingController();
 
-  void updateEmail () async {
-    box.put("userEmail", "${emailCon.text}");
-    print(driverEmail);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -82,8 +78,8 @@ class _RegistTokenState extends State<RegistToken> {
                     ],
                   ),
 
-                  child: TextField(
-                    controller: emailCon,
+                  child: TextFormField(
+                    controller: ntgController,
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -173,12 +169,18 @@ class _RegistTokenState extends State<RegistToken> {
                 ),
 
                 InkWell(
-                  onTap: (){
+                  onTap: () async{
+                    int id = box.get("driverId") ?? 0 ;
+                    // box.put('isLogin', true);
+                    String ntgToken = ntgController.text.trim() ;
+                    if (ntgToken.isNotEmpty) {
+                      await Ntg.ntgVerification(id: id, ntgToken: ntgToken) ;
+                      print("\n $id \n $ntgToken \n") ;
+                    } else if (ntgToken.isEmpty){
+                    }
 
-                    updateEmail();
-                    Navigator.push(context,
-                        MaterialPageRoute(
-                            builder: (context) => MianNavigator(),));
+
+
                   },
                   child: Container(
                     height: 50,

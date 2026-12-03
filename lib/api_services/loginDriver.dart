@@ -42,11 +42,15 @@
 // }
 
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:hive/hive.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/snackBars/apiSnackbar.dart';
+final Box box = Hive.box("myBox");
+class loginDriver {
 
-class Authenservice {
+
+
   static final _dio = Dio(BaseOptions(
     baseUrl: "http://158.220.92.206:5000",
     connectTimeout: const Duration(seconds: 10),
@@ -74,9 +78,18 @@ class Authenservice {
         },
       );
 
+
       // 1. Agar status code 200 hai (Success)
       if (response.statusCode == 200) {
+        final bool ntgCompleted = box.get("ntgCompleted", defaultValue: false) as bool;
+        box.put("isLogin", true);
+
         print("Login Success: ${response.data}");
+        if(!ntgCompleted){
+          Get.offNamed(AppRoutes.ntgScreen);
+        } else {
+          Get.offNamed(AppRoutes.dashBoardScreen);
+        }
         Apisnackbar.showApiSnackbar("Success", "Login Successful!", isError: false);
         return true;
       } else {

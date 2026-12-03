@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/api_services/loginDriver.dart';
 import 'package:nexus_driver_appclone/controllers/login_controller.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
+import 'package:nexus_driver_appclone/mainNavigatorView.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
-import 'package:nexus_driver_appclone/regist_token.dart';
+import 'package:nexus_driver_appclone/view/regist_token.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -110,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         cursorColor: Color(0xFF39FF14),
                         decoration: InputDecoration(
                           border: InputBorder.none,
-                          hintText: '${box.get("driverName")}',
+                          hintText: '${box.get("driverName") ?? "Select Driver"}',
                           hintStyle: TextStyle(
                             color: Color(0xFFBDBDBD),
                             fontSize: 18,
@@ -212,6 +214,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               height: 38,
                               child: ElevatedButton(
                                 onPressed: () {
+                                  loginController. getZoneCode(loginController.currentLat.value, loginController.currentLng.value) ;
                                   box.put("password", "${passwordController.text}") ;
                                   loginDriver.loginUser(
                                       username: "${box.get("driverName")}",
@@ -219,11 +222,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                       latitude:  loginController.currentLat.value,
                                       logitude: loginController.currentLng.value,
                                       fcmToken: "${box.get("fcmToken")}",
-                                      zone: "TN37",
+                                      zone: loginController.zone.value,
                                   ) ;
                                   print("////${box.get("fcmToken")}/////") ;
 
-                                  Get.to(() => RegistToken());
+                                  // Get.offNamed(AppRoutes.dashBoardScreen);
                                   // Authentication Token
                                 },
                                 style: ElevatedButton.styleFrom(
@@ -262,10 +265,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               height: 38,
                               child: OutlinedButton(
                                 onPressed: () {
-                                  Navigator.push(context,
-                                      MaterialPageRoute(
-                                          builder: (context) => ProfileView(),
-                                      ));
+                                  Get.offNamed(AppRoutes.profileScreen);
                                   // Authenticate
                                   // AutModBotmsheet(
                                   //   context,
