@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 
 class BookingScrn extends StatelessWidget {
   const BookingScrn({super.key});
@@ -46,7 +45,7 @@ class BookingScrn extends StatelessWidget {
                               fontWeight: FontWeight.bold,
                           ),
                           onTap: (){
-                            Navigator.pop(context);
+                            Get.back() ;
                           },
                         ),
                         Spacer(),
@@ -100,7 +99,7 @@ class BookingScrn extends StatelessWidget {
                                     ],
                                   ),
                                   SizedBox(
-                                    height: 10,
+                                    height: Get.height * 0.01,
                                   ),
                                   Row(
                                     children: [
@@ -124,7 +123,7 @@ class BookingScrn extends StatelessWidget {
                                           color: conDash,
                                         ),
                                         SizedBox(
-                                          width: 5,
+                                          width: Get.width * 0.01,
                                         ),
                                         Column(
                                           children: [
@@ -297,7 +296,7 @@ class BookingScrn extends StatelessWidget {
                                     ],
                                   ),
                                   SizedBox(
-                                    height: 10,
+                                  height: Get.height * 0.01,
                                   ),
                                   Row(
                                     children: [

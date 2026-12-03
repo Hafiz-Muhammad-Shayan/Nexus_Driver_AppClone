@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import '../AppColors/colors.dart';
 
 class Jobs extends StatelessWidget {
   const Jobs({super.key});
@@ -23,7 +23,7 @@ class Jobs extends StatelessWidget {
           ),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
-            color: borderColor,
+            color: AppColors.borderColor,
             width: 1.5,
           ),
         ),
@@ -35,7 +35,7 @@ class Jobs extends StatelessWidget {
                 children: [
                   Icon(
                     Icons.location_pin,
-                    color: icon_color,
+                    color: AppColors.icon_color,
                     size: 18,
                   ),
                   SizedBox(
@@ -101,7 +101,7 @@ class Jobs extends StatelessWidget {
                     child: Container(
                       height: 0.5,
                       width: 20,
-                      color: icon_color,
+                      color: AppColors.icon_color,
                     ),
                   ),
                 ],
@@ -114,7 +114,7 @@ class Jobs extends StatelessWidget {
                   Icon(
                       Icons.calendar_month,
                       size: 16,
-                      color: icon_color,
+                      color: AppColors.icon_color,
                   ),
                   SizedBox(
                     width: 5,
@@ -137,7 +137,7 @@ class Jobs extends StatelessWidget {
                       color: Color(0xFF00130D),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: icon_color,
+                        color: AppColors.icon_color,
                         width: 0.5,
                       ),
                     ),
@@ -148,7 +148,7 @@ class Jobs extends StatelessWidget {
                         ),
                         Icon(
                           Icons.monetization_on,
-                          color: icon_color,
+                          color: AppColors.icon_color,
                           size: 15,
                         ),
                         SizedBox(
@@ -157,7 +157,7 @@ class Jobs extends StatelessWidget {
                         Text(
                             "Fare : 8.72£",
                           style: TextStyle(
-                            color: icon_color,
+                            color: AppColors.icon_color,
                             fontSize: 12,
                           ),
                         ),

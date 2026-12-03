@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart'; // Aapka color file
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/controllers/onBoardingController.dart';
 import 'package:nexus_driver_appclone/view/logIn_screen.dart';

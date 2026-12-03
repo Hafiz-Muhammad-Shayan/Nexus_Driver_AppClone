@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
+import 'package:nexus_driver_appclone/AppColors/colors.dart';
+import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/controllers/dashBoardController.dart';
 import 'package:nexus_driver_appclone/view/booking_Scrn.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
+
 import 'package:nexus_driver_appclone/view/regist_token.dart';
-import 'package:nexus_driver_appclone/setings_screen.dart';
+import 'package:nexus_driver_appclone/view/setings_screen.dart';
 
 class DashboardView extends StatefulWidget {
   const DashboardView({super.key});
@@ -71,13 +73,13 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: Color(0xFF00100C),
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 )
                               ),
                               child: Icon(
                                   Icons.power_settings_new_sharp,
-                                color: icon_color,
+                                color: AppColors.icon_color,
                                   size: 20,
                               )),
                         ),
@@ -103,7 +105,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: Color(0xFF00100C),
                                 shape: BoxShape.circle,
                                 border: Border.all(
-                                  color: borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 )
                             ),
@@ -131,7 +133,7 @@ class _DashboardViewState extends State<DashboardView> {
                               child: Text(
                                   "${box.get("driverName")}",
                                 style: TextStyle(
-                                  color: icon_color,
+                                  color: AppColors.icon_color,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
@@ -143,7 +145,7 @@ class _DashboardViewState extends State<DashboardView> {
                                   Icon(
                                       Icons.perm_contact_calendar_outlined,
                                       size: 25,
-                                      color: icon_color,
+                                      color: AppColors.icon_color,
                                   ),
                                   SizedBox(
                                     width: 5,
@@ -162,7 +164,7 @@ class _DashboardViewState extends State<DashboardView> {
                                   Container(
                                     height: 25,
                                     width: 1,
-                                    color: icon_color,
+                                    color: AppColors.icon_color,
                                   ),
                                   SizedBox(
                                     width: 20,
@@ -170,7 +172,7 @@ class _DashboardViewState extends State<DashboardView> {
                                   Icon(
                                     Icons.assignment,
                                     size: 25,
-                                    color: icon_color,
+                                    color: AppColors.icon_color,
                                   ),
                                   SizedBox(
                                     width: 5,
@@ -198,7 +200,7 @@ class _DashboardViewState extends State<DashboardView> {
                                   color: Color(0xFF00100C),
                                   shape: BoxShape.circle,
                                   border: Border.all(
-                                    color: borderColor,
+                                    color: AppColors.borderColor,
                                     width: 1.5,
                                   )
                               ),
@@ -232,7 +234,7 @@ class _DashboardViewState extends State<DashboardView> {
                       children: [
                         Icon(
                             Icons.location_pin,
-                            color: icon_color,
+                            color: AppColors.icon_color,
                         ),
                         SizedBox(
                           width: Get.width * 0.03,
@@ -274,9 +276,9 @@ class _DashboardViewState extends State<DashboardView> {
                       child: OutlinedButton(
                         onPressed: () {},
                         style: OutlinedButton.styleFrom(
-                          foregroundColor: icon_color,
+                          foregroundColor: AppColors.icon_color,
                           side: BorderSide(
-                            color: borderColor,
+                            color: AppColors.borderColor,
                             width: 1.5,
                           ),
 
@@ -337,7 +339,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color:borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [
@@ -373,10 +375,7 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           InkWell(
                             onTap: () {
-                                    Navigator.push(
-                                        context, MaterialPageRoute(
-                                        builder: (context) => BookingScrn(),
-                                    ));
+                                    Get.to(() => BookingScrn()) ;
                             },
                             borderRadius: BorderRadius.circular(18),
                             child: Container(
@@ -386,7 +385,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color:borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [
@@ -442,7 +441,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color: borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [
@@ -478,10 +477,7 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           InkWell(
                             onTap: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => SetingsScreen(),));
+                              Get.toNamed(AppRoutes.settingsScreen);
                             },
                             borderRadius: BorderRadius.circular(18),
                             child: Container(
@@ -491,7 +487,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color:borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [
@@ -547,7 +543,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color: borderColor,
+                                  color:  AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [
@@ -583,9 +579,7 @@ class _DashboardViewState extends State<DashboardView> {
                           ),
                           InkWell(
                             onTap: () {
-                              // Navigator.push(
-                              //   context, MaterialPageRoute(
-                              //   builder: (context) => RegistToken(),));
+
                             },
                             borderRadius: BorderRadius.circular(18),
                             child: Container(
@@ -595,7 +589,7 @@ class _DashboardViewState extends State<DashboardView> {
                                 color: const Color(0xCC001611),
                                 borderRadius: BorderRadius.circular(18),
                                 border: Border.all(
-                                  color: borderColor,
+                                  color: AppColors.borderColor,
                                   width: 1.5,
                                 ),
                                 boxShadow: [

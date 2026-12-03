@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
-import 'package:nexus_driver_appclone/profile_text.dart';
-import 'package:nexus_driver_appclone/setings_screen.dart';
+import 'package:nexus_driver_appclone/components/profile_text.dart';
+import 'package:nexus_driver_appclone/view/setings_screen.dart';
+
+import '../AppColors/colors.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -91,13 +92,13 @@ class ProfileScreen extends StatelessWidget {
                             shape: BoxShape.circle,
                             color: const Color(0xFF0A2218),
                             border: Border.all(
-                              color: borderColor,
+                              color: AppColors.borderColor,
                               width: 1.5,
                             ),
                           ),
                           child: Icon(
                             Icons.settings_outlined,
-                            color: icon_color,
+                            color: AppColors.icon_color,
                             size: (Get.width * 0.05).clamp(18.0, 24.0),
                           ),
                         ),
@@ -127,7 +128,7 @@ class ProfileScreen extends StatelessWidget {
                             color: const Color(0xFF0A2218).withValues(alpha: 0.8),
                             borderRadius: BorderRadius.circular(Get.width * 0.05),
                             border: Border.all(
-                              color: btn1_borderColor.withValues(alpha: 0.6),
+                              color: AppColors.btn1_borderColor.withValues(alpha: 0.6),
                               width: 1.5,
                             ),
                             boxShadow: [
@@ -166,7 +167,7 @@ class ProfileScreen extends StatelessWidget {
                                       ? Icon(
                                     Icons.person,
                                     size: avatarRadius * 1.05,
-                                    color: icon_color,
+                                    color: AppColors.icon_color,
                                   )
                                       : null,
                                 ),
@@ -189,17 +190,17 @@ class ProfileScreen extends StatelessWidget {
                                   vertical: Get.height * 0.005,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: btn1Color.withValues(alpha: 0.4),
+                                  color: AppColors.btn1Color.withValues(alpha: 0.4),
                                   borderRadius: BorderRadius.circular(20),
                                   border: Border.all(
-                                    color: btn1_borderColor,
+                                    color: AppColors.btn1_borderColor,
                                     width: 1,
                                   ),
                                 ),
                                 child: Text(
                                   "DRIVER ID: #$driverId",
                                   style: TextStyle(
-                                    color: icon_color,
+                                    color: AppColors.icon_color,
                                     fontWeight: FontWeight.bold,
                                     fontSize: bodySize,
                                     letterSpacing: 1,
@@ -212,7 +213,7 @@ class ProfileScreen extends StatelessWidget {
                                 children: [
                                   Icon(
                                     Icons.location_on,
-                                    color: icon_color,
+                                    color: AppColors.icon_color,
                                     size: (Get.width * 0.045).clamp(16.0, 22.0),
                                   ),
                                   SizedBox(width: Get.width * 0.015),
@@ -257,7 +258,7 @@ class ProfileScreen extends StatelessWidget {
                             color: const Color(0xFF0A2218).withValues(alpha: 0.65),
                             borderRadius: BorderRadius.circular(Get.width * 0.04),
                             border: Border.all(
-                              color: borderColor.withValues(alpha: 0.3),
+                              color: AppColors.borderColor.withValues(alpha: 0.3),
                               width: 1,
                             ),
                           ),
@@ -312,7 +313,7 @@ class ProfileScreen extends StatelessWidget {
                             color: const Color(0xFF0A2218).withValues(alpha: 0.65),
                             borderRadius: BorderRadius.circular(Get.width * 0.04),
                             border: Border.all(
-                              color: borderColor.withValues(alpha: 0.3),
+                              color: AppColors.borderColor.withValues(alpha: 0.3),
                               width: 1,
                             ),
                           ),
@@ -346,14 +347,17 @@ class ProfileScreen extends StatelessWidget {
                                 "Driver Documents View",
                                 backgroundColor: const Color(0xFF0A2218),
                                 colorText: Colors.white,
-                                borderColor: btn1_borderColor,
+                                borderColor: AppColors.btn1_borderColor,
                                 borderWidth: 1,
-                                icon: Icon(Icons.file_present, color: icon_color),
+                                icon: Icon(
+                                    Icons.file_present,
+                                    color: AppColors.icon_color,
+                                ),
                               );
                             },
                             icon: Icon(
                               Icons.description_outlined,
-                              color: icon_color,
+                              color: AppColors.icon_color,
                               size: (Get.width * 0.055).clamp(20.0, 26.0),
                             ),
                             label: Text(
@@ -368,7 +372,7 @@ class ProfileScreen extends StatelessWidget {
                             style: OutlinedButton.styleFrom(
                               backgroundColor: const Color(0xFF0A2218).withValues(alpha: 0.7),
                               side: BorderSide(
-                                color: btn1_borderColor,
+                                color: AppColors.btn1_borderColor,
                                 width: 1.5,
                               ),
                               shape: RoundedRectangleBorder(

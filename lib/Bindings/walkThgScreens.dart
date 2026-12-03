@@ -1,6 +1,5 @@
 
 import 'package:get/get.dart';
-import 'package:nexus_driver_appclone/controllers/login_controller.dart';
 import 'package:nexus_driver_appclone/controllers/onBoardingController.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
 

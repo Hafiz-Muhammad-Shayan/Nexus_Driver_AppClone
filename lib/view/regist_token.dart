@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/api_services/ntg.dart';
 import 'package:nexus_driver_appclone/view/dashBoardView.dart';
-import 'package:nexus_driver_appclone/mainNavigatorView.dart';
+import 'package:nexus_driver_appclone/view/mainNavigatorView.dart';
 import 'package:hive/hive.dart';
+
+import '../AppColors/colors.dart';
 class RegistToken extends StatefulWidget {
   const RegistToken({super.key});
 
@@ -65,7 +66,7 @@ class _RegistTokenState extends State<RegistToken> {
                     borderRadius: BorderRadius.circular(18),
 
                     border: Border.all(
-                      color:  borderColor,
+                      color:  AppColors.borderColor,
                       width: 1.5,
                     ),
 
@@ -117,7 +118,7 @@ class _RegistTokenState extends State<RegistToken> {
 
                         child: Icon(
                           Icons.credit_card,
-                          color: icon_color,
+                          color: AppColors.icon_color,
                           size: 15,
                         ),
                       ),

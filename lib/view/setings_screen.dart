@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/controllers/settingController.dart';
+
+import '../AppColors/colors.dart';
 
 class SetingsScreen extends StatefulWidget {
   const SetingsScreen({super.key});
@@ -52,7 +53,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             fontWeight: FontWeight.bold,
                           ),
                           onTap: (){
-                            Navigator.pop(context);
+                            Get.back();
                           },
                         ),
                         Spacer(),
@@ -79,7 +80,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -104,7 +105,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                           Spacer(),
                           Obx(() => Switch(
                             value:settingcontroller.isNightMode.value,
-                            activeThumbColor: borderColor,
+                            activeThumbColor: AppColors.borderColor,
                             onChanged: (bool value) {
                               settingcontroller.toggleSwitch1(value) ;
                             },
@@ -124,7 +125,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -152,7 +153,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                                 Icons.arrow_forward_ios_rounded,
                                 size: 25,
-                                color: borderColor,
+                                color: AppColors.borderColor,
 
                             ),
                           ),
@@ -170,7 +171,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -198,7 +199,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 25,
-                              color: borderColor,
+                              color: AppColors.borderColor,
 
                             ),
                           ),
@@ -217,7 +218,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -245,7 +246,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 25,
-                              color: borderColor,
+                              color: AppColors.borderColor,
 
                             ),
                           ),
@@ -264,7 +265,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -292,7 +293,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 25,
-                              color: borderColor,
+                              color: AppColors.borderColor,
 
                             ),
                           ),
@@ -311,7 +312,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -339,7 +340,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 25,
-                              color: borderColor,
+                              color: AppColors.borderColor,
 
                             ),
                           ),
@@ -358,7 +359,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -383,7 +384,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                           Spacer(),
                           Obx(() => Switch(
                             value:settingcontroller.ishideEarning.value,
-                            activeThumbColor: borderColor,
+                            activeThumbColor: AppColors.borderColor,
                             onChanged: (bool value) {
                               settingcontroller.toggleSwitch2(value) ;
                             },
@@ -403,7 +404,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                       decoration: BoxDecoration(
                         color: Colors.transparent,
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -431,7 +432,7 @@ class _SetingsScreenState extends State<SetingsScreen> {
                             child: Icon(
                               Icons.arrow_forward_ios_rounded,
                               size: 25,
-                              color: borderColor,
+                              color: AppColors.borderColor,
 
                             ),
                           ),

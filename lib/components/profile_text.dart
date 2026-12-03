@@ -24,16 +24,16 @@ class ProfileText extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: btn1Color.withValues(alpha: 0.3),
+                color: AppColors.btn1Color.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: btn1_borderColor.withValues(alpha: 0.4),
+                  color: AppColors.btn1_borderColor.withValues(alpha: 0.4),
                   width: 1,
                 ),
               ),
               child: Icon(
                 icon,
-                color: icon_color,
+                color: AppColors.icon_color,
                 size: 20,
               ),
             ),

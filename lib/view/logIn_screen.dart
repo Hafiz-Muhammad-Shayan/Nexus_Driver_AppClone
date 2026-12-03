@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/api_services/loginDriver.dart';
-import 'package:nexus_driver_appclone/controllers/login_controller.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
-import 'package:nexus_driver_appclone/mainNavigatorView.dart';
+import 'package:nexus_driver_appclone/view/mainNavigatorView.dart';
 import 'package:nexus_driver_appclone/view/profile_view.dart';
 import 'package:nexus_driver_appclone/view/regist_token.dart';
+
+import '../AppColors/colors.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -93,7 +93,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Color(0xCC001611),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color: borderColor,
+                          color: AppColors.borderColor,
                           width: 1.5,
                         ),
                         boxShadow: [
@@ -148,7 +148,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color:  Color(0xCC001611),
                         borderRadius: BorderRadius.circular(18),
                         border: Border.all(
-                          color:  borderColor,
+                          color:  AppColors.borderColor,
                           width: 1.5,
                         ),
                         boxShadow: [

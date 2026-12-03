@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
-import 'package:nexus_driver_appclone/AppPages/app_pages.dart';
 import 'package:nexus_driver_appclone/AppRoutes/appRoutes.dart';
 import 'package:nexus_driver_appclone/controllers/user_controller.dart';
 import 'package:nexus_driver_appclone/snackBars/apiSnackbar.dart';
@@ -37,7 +36,7 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                 topRight: Radius.circular(24),
               ),
               border: Border.all(
-                color: btn1_borderColor.withValues(alpha: 0.5),
+                color: AppColors.btn1_borderColor.withValues(alpha: 0.5),
                 width: 1.5,
               ),
             ),
@@ -65,19 +64,19 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(15),
                       border: Border.all(
-                        color: btn1_borderColor,
+                        color: AppColors.btn1_borderColor,
                       ),
                     ),
                     width: double.infinity,
                     child: TextFormField(
                       onChanged: (val) => searchQuery.value = val.toLowerCase(),
                       style: TextStyle(
-                        color: btn1_txtColor,
+                        color: AppColors.btn1_txtColor,
                         fontSize: 16,
                       ),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: btn1Color,
+                        fillColor: AppColors.btn1Color,
                         hintText: "Search driver...",
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                         border: OutlineInputBorder(
@@ -86,7 +85,7 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                         ),
                         hintStyle: TextStyle(
                           fontSize: 16,
-                          color: btn1_txtColor.withValues(alpha: 0.7),
+                          color: AppColors.btn1_txtColor.withValues(alpha: 0.7),
                           fontWeight: FontWeight.w500,
                         ),
                         prefixIcon: const Padding(
@@ -143,7 +142,7 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(14),
                               side: BorderSide(
-                                color: btn1_borderColor.withValues(alpha: 0.35),
+                                color: AppColors.btn1_borderColor.withValues(alpha: 0.35),
                               ),
                             ),
                             child: ListTile(
@@ -158,7 +157,7 @@ void autModBotmsheet(BuildContext context, Usercontroller usercontroller) {
                               },
                               contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
                               leading: CircleAvatar(
-                                backgroundColor: btn1Color,
+                                backgroundColor: AppColors.btn1Color,
                                 child: const Icon(
                                   Icons.person_outline,
                                   color: Color(0xFF63D66D),
@@ -265,7 +264,7 @@ class _ProfileViewState extends State<ProfileView> {
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(15),
                           border: Border.all(
-                            color: btn1_borderColor,
+                            color: AppColors.btn1_borderColor,
                           )
                         ),
                         width: double.infinity,
@@ -278,13 +277,13 @@ class _ProfileViewState extends State<ProfileView> {
                           minLines: null,
                           expands: true,
                           style: TextStyle(
-                            color: btn1_txtColor,
+                            color: AppColors.btn1_txtColor,
                           ),
                           decoration: InputDecoration(
                             filled: true,
                             constraints: BoxConstraints(maxHeight: 200),
                             // contentPadding: EdgeInsets.zero,
-                            fillColor: btn1Color,
+                            fillColor: AppColors.btn1Color,
                             hintText: "Authentication Token",
                             border: OutlineInputBorder(
                               borderSide: BorderSide.none,
@@ -292,14 +291,14 @@ class _ProfileViewState extends State<ProfileView> {
                             ),
                             hintStyle: TextStyle(
                               fontSize: 18,
-                              color: btn1_txtColor,
+                              color: AppColors.btn1_txtColor,
                               fontWeight: FontWeight.w600,
                             ),
                             prefixIcon: Padding(
                               padding: const EdgeInsets.only(left: 30),
                               child: Icon(
                                 Icons.shield_outlined,
-                                color: btn1_txtColor,
+                                color: AppColors.btn1_txtColor,
                                 size: 28,
                               ),
                             ),

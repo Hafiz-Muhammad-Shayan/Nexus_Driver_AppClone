@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:nexus_driver_appclone/AppColors/colors.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:nexus_driver_appclone/jobs.dart';
-import 'package:nexus_driver_appclone/mainNavigatorView.dart';
+import 'package:nexus_driver_appclone/view/jobs.dart';
+import 'package:nexus_driver_appclone/view/mainNavigatorView.dart';
+
+import '../AppColors/colors.dart';
 
 class JobsScreen extends StatelessWidget {
   const JobsScreen({super.key});
@@ -65,7 +66,7 @@ class JobsScreen extends StatelessWidget {
                     },
                     child: Icon(
                         Icons.arrow_back,
-                      color: icon_color,
+                      color: AppColors.icon_color,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -118,7 +119,7 @@ class JobsScreen extends StatelessWidget {
                   ),
                   child: Icon(
                     Icons.business_center,
-                    color: icon_color,
+                    color: AppColors.icon_color,
                     size: 22,
                   ),
                 ),
@@ -229,7 +230,7 @@ class JobsScreen extends StatelessWidget {
                       decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                      color: icon_color,
+                      color: AppColors.icon_color,
                       ),
                       // color: Color(0xFF00130D),
                       gradient: LinearGradient(
