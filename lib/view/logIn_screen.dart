@@ -159,46 +159,55 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ],
                       ),
-                      child: TextField(
-                        controller: passwordController,
-                        obscureText: true,
-                        style:  TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                        ),
-                        cursorColor:  Color(0xFF39FF14),
-                        decoration: InputDecoration(
-                          border: InputBorder.none,
-                          hintText: 'Password',
-                          hintStyle:  TextStyle(
-                            color: Color(0xFFBDBDBD),
+                      child: Obx((){
+                        return TextField(
+                          controller: passwordController,
+                          obscureText: loginController.isHideTxt.value,
+                          style:  TextStyle(
+                            color: Colors.white,
                             fontSize: 18,
                           ),
+                          cursorColor:  Color(0xFF39FF14),
+                          decoration: InputDecoration(
+                            border: InputBorder.none,
+                            hintText: 'Password',
+                            hintStyle:  TextStyle(
+                              color: Color(0xFFBDBDBD),
+                              fontSize: 18,
+                            ),
 
-                          prefixIcon: Container(
-                            margin:  EdgeInsets.all(10),
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              border: Border.all(
+                            prefixIcon: Container(
+                              margin:  EdgeInsets.all(10),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Color(0xFF39FF14),
+                                  width: 1.5,
+                                ),
+                              ),
+                              child: Icon(
+                                Icons.lock,
                                 color: Color(0xFF39FF14),
-                                width: 1.5,
+                                size: 15,
                               ),
                             ),
-                            child: Icon(
-                              Icons.lock,
-                              color: Color(0xFF39FF14),
-                              size: 15,
+
+                            suffixIcon: IconButton(
+                              icon: Icon(
+                                loginController.isHideTxt.value ? Icons.visibility_off : Icons.visibility,
+                                color: Color(0xFF39FF14),
+                                size: 20,
+                              ),
+                              onPressed: (){
+                                loginController.isHideTxt.value = !loginController.isHideTxt.value ;
+
+                              },
                             ),
                           ),
-
-                          suffixIcon: Icon(
-                            Icons.visibility_off,
-                            color: Color(0xFF39FF14),
-                            size: 20,
-                          ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
+                  ),
 
                     SizedBox(
                       height: 20,

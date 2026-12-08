@@ -18,6 +18,7 @@ class Usercontroller extends GetxController {
 
   Rxn<drivers_model> user = Rxn<drivers_model>() ;
   RxBool isLoading = false.obs;
+  RxBool isHideTxt= true.obs;
 
   var currentLat = 0.0.obs;
   var currentLng = 0.0.obs;
